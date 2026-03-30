@@ -1,0 +1,926 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom styles beyond Tailwind */
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Smooth scrolling for the entire page */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom selection color - Loki Theme */
+::selection {
+  background: rgba(255, 102, 0, 0.4);
+  color: white;
+}
+
+/* Glassmorphism utility - Enhanced */
+.glass {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-loki {
+  background: rgba(5, 5, 5, 0.7);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 102, 0, 0.2);
+  box-shadow:
+    0 0 20px rgba(255, 102, 0, 0.1),
+    inset 0 0 20px rgba(0, 255, 65, 0.05);
+}
+
+/* Neon text glow - Loki Theme */
+.text-glow {
+  text-shadow: 0 0 10px currentColor;
+}
+
+.text-glow-loki {
+  text-shadow:
+    0 0 10px #ff6600,
+    0 0 20px #00ff41,
+    0 0 30px #ffd700;
+}
+
+/* Gradient text animation */
+@keyframes gradient-shift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: gradient-shift 3s ease infinite;
+}
+
+/* Canvas container */
+canvas {
+  touch-action: none;
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide scrollbar for IE, Edge and Firefox */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Responsive typography */
+@media (max-width: 640px) {
+  .font-orbitron {
+    letter-spacing: 0.02em;
+  }
+}
+
+/* Ensure images don't overflow */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Focus visible styles - Loki Theme */
+:focus-visible {
+  outline: 2px solid #ff6600;
+  outline-offset: 2px;
+  box-shadow: 0 0 10px rgba(255, 102, 0, 0.5);
+}
+
+/* Button active state */
+button:active {
+  transform: scale(0.98);
+}
+
+/* Link hover underline animation - Loki Theme */
+.link-underline {
+  position: relative;
+}
+
+.link-underline::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -2px;
+  left: 0;
+  background: linear-gradient(90deg, #ff6600, #00ff41, #ffd700);
+  transition: width 0.3s ease;
+}
+
+.link-underline:hover::after {
+  width: 100%;
+}
+
+/* ============================================
+   JARVIS Interface Styles - Enhanced
+   ============================================ */
+.jarvis-glow {
+  animation: jarvis-pulse 2s ease-in-out infinite;
+}
+
+@keyframes jarvis-pulse {
+  0%,
+  100% {
+    box-shadow:
+      0 0 5px #ff6600,
+      0 0 10px #00ff41;
+  }
+  50% {
+    box-shadow:
+      0 0 20px #ff6600,
+      0 0 30px #00ff41,
+      0 0 40px #ffd700;
+  }
+}
+
+.jarvis-scan {
+  animation: scan-line 3s linear infinite;
+}
+
+@keyframes scan-line {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+}
+
+/* Terminal cursor blink */
+@keyframes blink {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  51%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.cursor-blink {
+  animation: blink 1s step-end infinite;
+}
+
+/* Holographic shimmer effect - Loki Theme */
+.holographic {
+  background: linear-gradient(
+    45deg,
+    rgba(255, 102, 0, 0.15) 0%,
+    rgba(0, 255, 65, 0.15) 25%,
+    rgba(255, 215, 0, 0.15) 50%,
+    rgba(0, 255, 65, 0.15) 75%,
+    rgba(255, 102, 0, 0.15) 100%
+  );
+  background-size: 400% 400%;
+  animation: holographic-shift 5s ease infinite;
+}
+
+@keyframes holographic-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* ASCII Matrix styles */
+.ascii-matrix {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  background: transparent;
+}
+
+/* Code snippet floating animation */
+@keyframes float-code {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translateY(-10px);
+    opacity: 0.6;
+  }
+}
+
+.float-code {
+  animation: float-code 3s ease-in-out infinite;
+}
+
+/* Hex grid pulse - Loki Theme */
+.hex-pulse {
+  animation: hex-glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes hex-glow {
+  0% {
+    opacity: 0.2;
+    filter: hue-rotate(0deg);
+  }
+  100% {
+    opacity: 0.5;
+    filter: hue-rotate(30deg);
+  }
+}
+
+/* ============================================
+   Loki Magic Effects
+   ============================================ */
+
+/* Mystic Portal Ring */
+.mystic-portal {
+  position: relative;
+}
+
+.mystic-portal::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 200px;
+  height: 200px;
+  border: 2px solid transparent;
+  border-top-color: #ff6600;
+  border-right-color: #00ff41;
+  border-radius: 50%;
+  animation: mystic-orbit 3s linear infinite;
+  filter: drop-shadow(0 0 10px #ff6600);
+}
+
+.mystic-portal::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 180px;
+  height: 180px;
+  border: 2px solid transparent;
+  border-bottom-color: #ffd700;
+  border-left-color: #ff6600;
+  border-radius: 50%;
+  animation: mystic-orbit 4s linear infinite reverse;
+  filter: drop-shadow(0 0 10px #00ff41);
+}
+
+/* Flame Particle Effect */
+.flame-particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: radial-gradient(circle, #ff6600 0%, transparent 70%);
+  border-radius: 50%;
+  animation: flame-rise 2s ease-out infinite;
+  filter: blur(1px);
+}
+
+@keyframes flame-rise {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100px) scale(0);
+    opacity: 0;
+  }
+}
+
+/* Energy Arc */
+.energy-arc {
+  position: relative;
+}
+
+.energy-arc::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: inherit;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    #ff6600 60deg,
+    #00ff41 120deg,
+    #ffd700 180deg,
+    #ff6600 240deg,
+    transparent 360deg
+  );
+  animation: arc-rotate 3s linear infinite;
+  opacity: 0.3;
+  filter: blur(10px);
+}
+
+/* Magic Dust Trail */
+.magic-dust {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: radial-gradient(circle, #ffd700 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: magic-dust-fade 1.5s ease-out forwards;
+}
+
+@keyframes magic-dust-fade {
+  0% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0) rotate(180deg);
+    opacity: 0;
+  }
+}
+
+/* Loki's Scepter Glow */
+.scepter-glow {
+  position: relative;
+}
+
+.scepter-glow::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: calc(100% + 20px);
+  height: calc(100% + 20px);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 255, 65, 0.3) 0%,
+    rgba(255, 102, 0, 0.1) 50%,
+    transparent 70%
+  );
+  animation: scepter-pulse 2s ease-in-out infinite;
+  z-index: -1;
+}
+
+@keyframes scepter-pulse {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+}
+
+/* ============================================
+   Particle & Trail Effects
+   ============================================ */
+
+/* Sparkle Effect */
+.sparkle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: white;
+  border-radius: 50%;
+  animation: sparkle-anim 1.5s ease-in-out infinite;
+}
+
+@keyframes sparkle-anim {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.5) rotate(180deg);
+  }
+}
+
+/* Energy Wave */
+.energy-wave {
+  position: absolute;
+  border: 2px solid #ff6600;
+  border-radius: 50%;
+  animation: wave-expand 2s ease-out infinite;
+}
+
+@keyframes wave-expand {
+  0% {
+    width: 0;
+    height: 0;
+    opacity: 1;
+  }
+  100% {
+    width: 300px;
+    height: 300px;
+    opacity: 0;
+  }
+}
+
+/* Rune Circle */
+.rune-circle {
+  position: relative;
+}
+
+.rune-circle::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+  border: 1px dashed rgba(255, 215, 0, 0.3);
+  border-radius: 50%;
+  animation: rune-spin 20s linear infinite;
+}
+
+@keyframes rune-spin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+/* ============================================
+   JARVIS HUD Elements
+   ============================================ */
+
+/* HUD Corner Bracket */
+.hud-corner {
+  position: relative;
+}
+
+.hud-corner::before,
+.hud-corner::after {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #00ff41;
+  transition: all 0.3s ease;
+}
+
+.hud-corner::before {
+  top: 0;
+  left: 0;
+  border-right: none;
+  border-bottom: none;
+}
+
+.hud-corner::after {
+  bottom: 0;
+  right: 0;
+  border-left: none;
+  border-top: none;
+}
+
+/* Data Stream */
+.data-stream {
+  font-family: "Orbitron", monospace;
+  font-size: 10px;
+  color: rgba(0, 255, 65, 0.6);
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  animation: data-scroll 10s linear infinite;
+}
+
+@keyframes data-scroll {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+/* Circular Progress Ring */
+.progress-ring {
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+}
+
+.progress-ring__circle {
+  transition: stroke-dashoffset 0.5s ease;
+  animation: ring-glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes ring-glow {
+  0% {
+    filter: drop-shadow(0 0 5px #ff6600);
+  }
+  100% {
+    filter: drop-shadow(0 0 15px #00ff41);
+  }
+}
+
+/* ============================================
+   Button Effects - Loki Theme
+   ============================================ */
+
+.btn-loki {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.btn-loki::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 102, 0, 0.3),
+    rgba(0, 255, 65, 0.3),
+    transparent
+  );
+  transition: left 0.5s ease;
+}
+
+.btn-loki:hover::before {
+  left: 100%;
+}
+
+.btn-loki:hover {
+  box-shadow:
+    0 0 20px rgba(255, 102, 0, 0.5),
+    0 0 40px rgba(0, 255, 65, 0.3);
+}
+
+/* ============================================
+   Card Effects - Loki Theme
+   ============================================ */
+
+.card-loki {
+  position: relative;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 102, 0, 0.05) 0%,
+    rgba(0, 255, 65, 0.05) 100%
+  );
+  border: 1px solid rgba(255, 102, 0, 0.2);
+  transition: all 0.3s ease;
+}
+
+.card-loki:hover {
+  border-color: rgba(255, 102, 0, 0.5);
+  box-shadow:
+    0 0 20px rgba(255, 102, 0, 0.2),
+    0 0 40px rgba(0, 255, 65, 0.1),
+    inset 0 0 20px rgba(255, 215, 0, 0.05);
+  transform: translateY(-5px);
+}
+
+/* ============================================
+   Text Effects
+   ============================================ */
+
+/* Typing Effect */
+.typing-effect {
+  overflow: hidden;
+  border-right: 2px solid #00ff41;
+  white-space: nowrap;
+  animation:
+    typing 3.5s steps(40, end),
+    blink 0.75s step-end infinite;
+}
+
+@keyframes typing {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+/* Glitch Effect */
+.glitch {
+  position: relative;
+}
+
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.glitch::before {
+  animation: glitch-1 0.3s infinite;
+  clip-path: polygon(0 0, 100% 0, 100% 45%, 0 45%);
+  transform: translate(-2px, -2px);
+  opacity: 0.8;
+  color: #ff6600;
+}
+
+.glitch::after {
+  animation: glitch-2 0.3s infinite;
+  clip-path: polygon(0 55%, 100% 55%, 100% 100%, 0 100%);
+  transform: translate(2px, 2px);
+  opacity: 0.8;
+  color: #00ff41;
+}
+
+@keyframes glitch-1 {
+  0%,
+  100% {
+    transform: translate(-2px, -2px);
+  }
+  50% {
+    transform: translate(2px, 2px);
+  }
+}
+
+@keyframes glitch-2 {
+  0%,
+  100% {
+    transform: translate(2px, 2px);
+  }
+  50% {
+    transform: translate(-2px, -2px);
+  }
+}
+
+/* ============================================
+   Loading Animations
+   ============================================ */
+
+/* Loki Loader */
+.loki-loader {
+  width: 60px;
+  height: 60px;
+  border: 3px solid transparent;
+  border-top-color: #ff6600;
+  border-right-color: #00ff41;
+  border-radius: 50%;
+  animation: loki-spin 1s linear infinite;
+}
+
+@keyframes loki-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Energy Orb */
+.energy-orb {
+  width: 40px;
+  height: 40px;
+  background: radial-gradient(circle, #ffd700 0%, #ff6600 50%, transparent 70%);
+  border-radius: 50%;
+  animation: orb-pulse 1.5s ease-in-out infinite;
+  filter: blur(5px);
+}
+
+@keyframes orb-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.3);
+    opacity: 1;
+  }
+}
+
+/* ============================================
+   Interactive Section Dividers - Loki Theme
+   ============================================ */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 102, 0, 0.4) 25%,
+    rgba(0, 255, 65, 0.6) 50%,
+    rgba(255, 102, 0, 0.4) 75%,
+    transparent 100%
+  );
+  position: relative;
+}
+
+.section-divider::after {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 8px;
+  background: #ffd700;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #ffd700, 0 0 20px #ff6600;
+  animation: divider-pulse 2s ease-in-out infinite;
+}
+
+@keyframes divider-pulse {
+  0%, 100% { transform: translateX(-50%) scale(1); opacity: 1; }
+  50% { transform: translateX(-50%) scale(1.5); opacity: 0.7; }
+}
+
+/* ============================================
+   Card Hover Shimmer - Loki Theme
+   ============================================ */
+.shimmer-loki {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer-loki::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 30%;
+  height: 200%;
+  background: linear-gradient(
+    105deg,
+    transparent 40%,
+    rgba(255, 102, 0, 0.08) 50%,
+    rgba(255, 215, 0, 0.06) 55%,
+    rgba(0, 255, 65, 0.04) 60%,
+    transparent 70%
+  );
+  transition: left 0.6s ease;
+}
+
+.shimmer-loki:hover::after {
+  left: 130%;
+}
+
+/* ============================================
+   Glow border animation
+   ============================================ */
+@keyframes border-flow {
+  0% { border-color: rgba(255, 102, 0, 0.3); }
+  33% { border-color: rgba(0, 255, 65, 0.3); }
+  66% { border-color: rgba(255, 215, 0, 0.3); }
+  100% { border-color: rgba(255, 102, 0, 0.3); }
+}
+
+.border-flow {
+  animation: border-flow 4s linear infinite;
+}
+
+/* ============================================
+   Typewriter cursor for HUD elements
+   ============================================ */
+.typewriter-loki {
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 2px solid #00ff41;
+  animation: typewriter 2s steps(30, end), blink 0.75s step-end infinite;
+}
+
+/* ============================================
+   Page-level Particle Ambient Glow
+   ============================================ */
+.ambient-glow-orange {
+  position: relative;
+}
+
+.ambient-glow-orange::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: radial-gradient(
+    ellipse at 20% 50%,
+    rgba(255, 102, 0, 0.04) 0%,
+    transparent 60%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ============================================
+   JARVIS Flicker effect for text
+   ============================================ */
+@keyframes loki-flicker {
+  0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+    opacity: 1;
+  }
+  20%, 24%, 55% {
+    opacity: 0.6;
+  }
+}
+
+.loki-flicker {
+  animation: loki-flicker 5s infinite;
+}
+
+/* ============================================
+   HUD glow box - reusable
+   ============================================ */
+.hud-box {
+  background: rgba(5, 5, 5, 0.8);
+  border: 1px solid rgba(255, 102, 0, 0.25);
+  border-radius: 8px;
+  backdrop-filter: blur(12px);
+  box-shadow:
+    0 0 15px rgba(255, 102, 0, 0.08),
+    inset 0 0 15px rgba(0, 255, 65, 0.03);
+}
+
+.hud-box:hover {
+  border-color: rgba(255, 102, 0, 0.45);
+  box-shadow:
+    0 0 25px rgba(255, 102, 0, 0.15),
+    inset 0 0 20px rgba(0, 255, 65, 0.06);
+}
+
+/* ============================================
+   Scrollbar - Loki Theme
+   ============================================ */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #ff6600, #00ff41);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #ff8533, #33ff66);
+}
+
+/* Firefox scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #ff6600 #050505;
+}
+
+/* ============================================
+   Responsive & Accessibility
+   ============================================ */
+
+@media (max-width: 640px) {
+  .mystic-portal::before,
+  .mystic-portal::after {
+    width: 150px;
+    height: 150px;
+  }
+
+  .energy-wave {
+    animation-duration: 3s;
+  }
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
