@@ -28,26 +28,31 @@ A futuristic, immersive portfolio webapp showcasing expertise in Artificial Inte
 ## 🚀 Quick Start
 
 ### Prerequisites
+
 - Node.js 18+ and npm/yarn
 - Git
 
 ### Installation
 
 1. **Clone the repository**
+
    ```bash
    git clone https://github.com/yourusername/manicka-portfolio.git
    cd manicka-portfolio
    ```
 
 2. **Install dependencies**
+
    ```bash
    npm install
    ```
 
 3. **Start development server**
+
    ```bash
    npm start
    ```
+
    Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
 
 4. **Build for production**
@@ -60,12 +65,13 @@ A futuristic, immersive portfolio webapp showcasing expertise in Artificial Inte
 ### Netlify Deployment (Recommended)
 
 1. **Push to GitHub**
+
    ```bash
    git init
    git add .
    git commit -m "Initial commit"
    git branch -M main
-   git remote add origin https://github.com/yourusername/manicka-portfolio.git
+   git remote add origin https://github.com/Manick94/manicka-portfolio.git
    git push -u origin main
    ```
 
@@ -81,6 +87,7 @@ A futuristic, immersive portfolio webapp showcasing expertise in Artificial Inte
    - Configure DNS settings as instructed
 
 ### Manual Deploy
+
 ```bash
 npm run build
 # Drag and drop the 'build' folder to Netlify's deploy dropzone
@@ -120,7 +127,9 @@ manicka-portfolio/
 ## 🎨 Customization
 
 ### Personal Information
+
 Edit `src/components/` files to update:
+
 - Name and title in `Hero.jsx`
 - Bio in `About.jsx`
 - Projects in `AIProjects.jsx` and `ARVRProjects.jsx`
@@ -128,12 +137,15 @@ Edit `src/components/` files to update:
 - Contact info in `Contact.jsx`
 
 ### Styling
+
 - **Colors**: Edit `tailwind.config.js` theme colors
 - **Fonts**: Import fonts in `index.html` and update Tailwind config
 - **3D Effects**: Modify `src/scenes/` components
 
 ### Adding Projects
+
 In `AIProjects.jsx` or `ARVRProjects.jsx`, add to the projects array:
+
 ```javascript
 {
   title: "Your Project",
@@ -154,6 +166,7 @@ In `AIProjects.jsx` or `ARVRProjects.jsx`, add to the projects array:
 ## 📝 Environment Variables
 
 Create `.env.local` for local development:
+
 ```
 REACT_APP_CONTACT_EMAIL=your@email.com
 REACT_APP_LINKEDIN_URL=https://linkedin.com/in/...
