@@ -1,4 +1,4 @@
-import React, { useRef, useMemo, useState, useEffect } from "react";
+import React, { useRef, useMemo, useEffect } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 
@@ -6,8 +6,6 @@ const ParticleField = ({ count = 3000, enableTrails = true }) => {
   const points = useRef();
   const trailsRef = useRef();
   const mouseRef = useRef(new THREE.Vector2(0, 0));
-  const [hovered, setHovered] = useState(false);
-
   // Loki color palette - flamy orange, green, and gold
   const particles = useMemo(() => {
     const positions = new Float32Array(count * 3);
@@ -69,8 +67,6 @@ const ParticleField = ({ count = 3000, enableTrails = true }) => {
 
     return { positions, colors, sizes, lifetimes, count: trailCount };
   }, []);
-
-  let trailIndex = 0;
 
   useFrame((state) => {
     const time = state.clock.elapsedTime;
